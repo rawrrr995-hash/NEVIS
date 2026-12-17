@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEVIS — Roblox Item Marketplace</title>
+<style>
+:root{--bg:#090b14;--panel:#121629;--panel2:#191f36;--text:#f5f7ff;--muted:#9ba5c2;--purple:#9b72ff;--cyan:#55d8ff;--line:#29304b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25204b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b14eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--purple)}
+button{border:0;cursor:pointer;font:inherit}.cart-btn,.primary{background:linear-gradient(110deg,var(--purple),#637bff);color:white;border-radius:12px;padding:11px 16px;font-weight:750}
+main{max-width:1120px;margin:auto;padding:30px 22px 70px}
+.hero{border:1px solid #37305c;border-radius:25px;padding:clamp(25px,6vw,58px);background:linear-gradient(115deg,#211a43,#12182e 65%,#10283b);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#9b72ff33;filter:blur(4px);right:-65px;top:-90px}
+.eyebrow{color:#bda8ff;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:12px 0;max-width:620px}.hero p{color:#c3c9df;max-width:510px;line-height:1.7}.hero .primary{display:inline-block;margin-top:10px;text-decoration:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.tools{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;font:inherit;min-width:0}.tools input{flex:1;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}.thumb{height:155px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#55418c,#20213e 55%,#15192b);font-size:58px}.product-body{padding:15px}.tag{font-size:11px;color:#c8b7ff;background:#34285b;padding:5px 8px;border-radius:20px}.product h3{margin:12px 0 5px;font-size:16px}.desc{color:var(--muted);font-size:12px;min-height:34px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.price{font-weight:850;font-size:17px}.add{background:#292346;color:#d9ceff;border:1px solid #57458d;border-radius:10px;padding:9px 12px;font-weight:700}
+.notice{margin-top:25px;border:1px solid var(--line);background:#111629;border-radius:14px;padding:14px;color:var(--muted);font-size:12px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:var(--muted);font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:#101528;border-left:1px solid var(--line);width:min(420px,100%);height:100%;padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:0}.close{background:#252b42;color:white;border-radius:9px;padding:8px 12px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-item small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#292346;color:white;border-radius:7px;padding:4px 9px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:20px 0}.checkout{width:100%;padding:14px}.empty{color:var(--muted);padding:35px 0;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:125px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.thumb{height:145px}.nav{padding:13px 16px}main{padding:22px 16px 55px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">NEVIS<span>.</span></div><button class="cart-btn" onclick="openCart()">🛒 Keranjang (<b id="cartCount">0</b>)</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">ROBLOX ITEM MARKET</div><h1>Temukan item Roblox favoritmu.</h1><p>Jelajahi katalog item, cek harga, lalu masukkan pilihanmu ke keranjang. Simpel dan praktis.</p><a class="primary" href="#catalog">Lihat Katalog ↓</a></section>
+<div class="section-head" id="catalog"><div><h2>Katalog Item</h2><p>Produk contoh — ganti nama, harga, dan stok sesuai barangmu.</p></div></div>
+<div class="tools"><input id="search" placeholder="Cari item..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="Semua">Semua kategori</option><option>Limited</option><option>UGC</option><option>Item Game</option></select></div>
+<div class="grid" id="products"></div>
+<div class="notice">⚠️ Ini template toko independen, bukan situs resmi Roblox. Jangan pernah meminta password, kode verifikasi, atau cookie akun pembeli. Pastikan setiap transaksi dan metode transfer item mengikuti aturan Roblox serta aturan game terkait.</div>
+</main>
+<footer>© 2026 NEVIS STORE · Toko independen, tidak berafiliasi dengan Roblox.</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Keranjang</h2><button class="close" onclick="closeCart()">Tutup ✕</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">Rp0</span></div><button class="primary checkout" onclick="checkout()">Pesan via WhatsApp</button><p class="desc">Nomor WhatsApp toko akan diminta saat checkout.</p></aside></div>
+<script>
+const products=[
+ {id:1,name:"Item Limited A",category:"Limited",price:25000,stock:3,icon:"💎",desc:"Contoh item limited Roblox."},
+ {id:2,name:"UGC Accessory B",category:"UGC",price:15000,stock:8,icon:"🎭",desc:"Contoh aksesori UGC."},
+ {id:3,name:"Item Game C",category:"Item Game",price:10000,stock:5,icon:"⚔️",desc:"Contoh item dalam game."},
+ {id:4,name:"UGC Headwear D",category:"UGC",price:20000,stock:4,icon:"👑",desc:"Contoh aksesori kepala."},
+ {id:5,name:"Item Limited E",category:"Limited",price:50000,stock:2,icon:"🌟",desc:"Contoh item limited Roblox."},
+ {id:6,name:"Item Game F",category:"Item Game",price:12000,stock:10,icon:"🛡️",desc:"Contoh item dalam game."}
+];
+let cart={};
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=products.filter(p=>(cat==="Semua"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="thumb">${p.icon}</div><div class="product-body"><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="desc">${p.desc}<br>Stok: ${p.stock}</div><div class="price-row"><span class="price">${rupiah(p.price)}</span><button class="add" onclick="addToCart(${p.id})" ${p.stock===0?"disabled":""}>+ Keranjang</button></div></div></article>`).join(""):'<p class="empty">Item tidak ditemukan.</p>';
+}
+function addToCart(id){const p=products.find(x=>x.id===id);if((cart[id]||0)<p.stock)cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${p.name}</b><br><small>${rupiah(p.price)} × ${q}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Keranjangmu masih kosong.</div>';
+ const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById("total").textContent=rupiah(total);
+}
+function changeQty(id,d){const p=products.find(x=>x.id===id);cart[id]=Math.max(0,Math.min(p.stock,(cart[id]||0)+d));if(!cart[id])delete cart[id];updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("open")}
+function closeCart(){document.getElementById("overlay").classList.remove("open")}
+function checkout(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("Keranjang masih kosong.");return}
+ const phone=prompt("Masukkan nomor WhatsApp toko (contoh: 6281234567890):");if(!phone)return;
+ const digits=phone.replace(/\D/g,"");if(digits.length<9){alert("Nomor WhatsApp belum valid.");return}
+ const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `• ${p.name} x${q} — ${rupiah(p.price*q)}`});
+ const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const message=encodeURIComponent("Halo, saya ingin memesan item Roblox:\n"+lines.join("\n")+"\n\nTotal: "+rupiah(total)+"\nMohon info proses transaksinya.");
+ window.open("https://wa.me/"+digits+"?text="+message,"_blank");
+}
+renderProducts();updateCart();
+</script>
+</body></html>
